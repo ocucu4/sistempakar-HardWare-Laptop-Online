@@ -1,0 +1,227 @@
+/* static/style.css - Clean UI/UX Inspiration */
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #d1c8c1; /* Krem lembut dari referensi login */
+    color: #1a1a1a;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* --- HALAMAN LOGIN (Krem/Putih/Coklat) --- */
+.login-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 60px 20px;
+    gap: 40px;
+    flex-wrap: wrap;
+    flex: 1;
+}
+
+.login-card {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 40px;
+    width: 380px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+}
+
+.login-card h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2em;
+    margin-top: 0;
+    margin-bottom: 10px;
+    color: #000000;
+}
+
+.login-card p.subtitle {
+    color: #666666;
+    font-size: 0.95em;
+    line-height: 1.5;
+    margin-bottom: 30px;
+}
+
+.input-group {
+    margin-bottom: 20px;
+}
+
+.input-group label {
+    display: block;
+    font-weight: 500;
+    font-size: 0.9em;
+    color: #333333;
+    margin-bottom: 8px;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid #e0e0e0;
+    border-radius: 6px;
+    box-sizing: border-box;
+    font-size: 14px;
+    background: #ffffff;
+    transition: border-color 0.3s;
+}
+
+.input-group input:focus {
+    outline: none;
+    border-color: #8c7365;
+}
+
+.btn-brown {
+    background-color: #795d4e;
+    color: white;
+    border: none;
+    border-radius: 20px;
+    padding: 10px 25px;
+    font-weight: 500;
+    cursor: pointer;
+    font-size: 14px;
+    margin-top: 10px;
+    margin-bottom: 20px;
+    transition: background 0.3s;
+}
+
+.btn-brown:hover {
+    background-color: #5c4538;
+}
+
+.login-footer {
+    font-size: 0.9em;
+    color: #666666;
+}
+
+.login-footer a {
+    color: #9c9c9c;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+/* --- HALAMAN DASHBOARD (Biru/Putih Profesional) --- */
+.dashboard-body {
+    background-color: #ffffff; /* Latar belakang utama putih bersih */
+    display: block;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 50px;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.navbar .logo {
+    font-size: 1.2em;
+    font-weight: bold;
+    color: #1a56db;
+}
+
+.navbar a {
+    color: #666666;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+/* 1. Layout Mulai Tes */
+.hero-section {
+    background-color: #eef2ff; /* Biru sangat muda */
+    padding: 80px 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-radius: 0 0 40px 40px;
+    margin-bottom: 40px;
+}
+
+.hero-content {
+    max-width: 500px;
+}
+
+.hero-content h1 {
+    font-size: 3em;
+    color: #1e3a8a;
+    line-height: 1.2;
+    margin-top: 0;
+    margin-bottom: 20px;
+}
+
+.hero-content p {
+    color: #64748b;
+    line-height: 1.6;
+    margin-bottom: 30px;
+}
+
+.btn-blue {
+    background-color: #1a56db;
+    color: white;
+    text-decoration: none;
+    padding: 15px 30px;
+    border-radius: 8px;
+    font-weight: 600;
+    display: inline-block;
+    transition: background 0.3s;
+}
+
+.btn-blue:hover {
+    background-color: #1e40af;
+}
+
+.hero-image-placeholder {
+    width: 350px;
+    height: 250px;
+    background: #dbeafe;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #93c5fd;
+    font-weight: bold;
+}
+
+/* 2. Layout Riwayat Tes */
+.history-section {
+    padding: 0 50px 50px 50px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.history-section h2 {
+    color: #1e3a8a;
+    font-size: 2em;
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+.tabel-hasil {
+    width: 100%;
+    border-collapse: collapse;
+    background: #ffffff;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.tabel-hasil th, .tabel-hasil td {
+    padding: 18px 20px;
+    text-align: left;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.tabel-hasil th {
+    background-color: #f8fafc;
+    color: #475569;
+    font-weight: 600;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 60px 20px;
+    background: #f8fafc;
+    border-radius: 12px;
+    color: #94a3b8;
+}

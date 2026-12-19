@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard Diagnosa</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="dashboard-body">
+
+    <!-- Navbar -->
+    <div class="navbar">
+        <div class="logo">💻 Sistem Pakar CF</div>
+        <div>
+            <span style="margin-right: 20px; font-weight: 500; color: #1e3a8a;">Halo, {{ session['nama'] }}</span>
+            <form action="/logout" method="POST"><input type="hidden" name="_csrf" value="{{ csrf_token() }}"><button type="submit" style="background:none;color:inherit;border:0;cursor:pointer">Keluar</button></form>
+        </div>
+    </div>
+
+    <!-- Layout 1: Mulai Tes -->
+    <div class="hero-section">
+        <div class="hero-content">
+            <h1>Performa Komputer, Prioritas Utama</h1>
+            <p>Sistem kami didedikasikan untuk memberikan analisis perangkat keras komprehensif, disesuaikan dengan gejala unik yang terjadi pada komputer Anda.</p>
+            <a href="/tes" class="btn-blue">Mulai Tes</a>
+        </div>
+        <div class="hero-image-placeholder">
+            [Ilustrasi Komputer/Teknisi]
+        </div>
+    </div>
+
+    <!-- Layout 2: Riwayat Tes -->
+    <div class="history-section">
+        <h2>Riwayat Pemeriksaan</h2>
+        {% if user.riwayat %}
+        <table class="tabel-hasil">
+            <tr>
+                <th>Waktu Konsultasi</th>
+                <th>Diagnosis Kerusakan</th>
+            </tr>
+            {% for r in user.riwayat|reverse %}
+            <tr>
+                <td style="color: #64748b;">{{ r.waktu }}</td>
+                <td style="font-weight: 600; color: #0f172a;">{{ r.kerusakan }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+        {% else %}
+        <!-- Kondisi kosong untuk pengguna baru atau lama yang belum tes -->
+        <div class="empty-state">
+            <h3 style="color: #64748b; margin-bottom: 10px;">Belum Ada Riwayat Tes</h3>
+            <p>Hasil diagnosis perangkat keras Anda akan ditampilkan di sini setelah Anda melakukan pengujian.</p>
+        </div>
+        {% endif %}
+    </div>
+
+</body>
+</html>

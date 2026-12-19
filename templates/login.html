@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Sistem Pakar</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        /* Override gaya khusus untuk halaman login agar bernuansa biru-putih */
+        body {
+            background-color: #f0f4f9; /* Latar belakang putih kebiruan */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .palette-container {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .palette-dot {
+            display: inline-block; 
+            width: 45px; 
+            height: 45px; 
+            border-radius: 50%; 
+            margin: -8px; 
+            border: 3px solid #f0f4f9;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .login-wrapper {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .login-card {
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 40px;
+            width: 100%;
+            max-width: 420px; /* Ukuran satu form */
+            box-shadow: 0 15px 35px rgba(37, 99, 235, 0.1);
+            display: none; /* Sembunyikan secara default */
+        }
+
+        /* Class untuk menampilkan form yang sedang aktif */
+        .login-card.active {
+            display: block; 
+            animation: fadeIn 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .login-card h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.4em;
+            margin-top: 0;
+            margin-bottom: 10px;
+            color: #1e3a8a; /* Biru Gelap */
+        }
+
+        .btn-primary {
+            background-color: #2563eb; /* Biru Utama */
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 15px;
+            width: 100%;
+            margin-top: 15px;
+            margin-bottom: 25px;
+            transition: background 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            background-color: #1d4ed8; /* Biru saat dihover */
+        }
+
+        .login-footer {
+            text-align: left;
+            font-size: 0.95em;
+            color: #64748b;
+        }
+
+        .login-footer a {
+            color: #2563eb; /* Biru Link */
+            text-decoration: none;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .login-footer a:hover {
+            text-decoration: underline;
+            color: #1e40af;
+        }
+    </style>
+    
+    <script>
+        // Fungsi Javascript untuk menukar form yang tampil
+        function toggleForms(formId) {
+            // Sembunyikan kedua form
+            document.getElementById('card-login').classList.remove('active');
+            document.getElementById('card-register').classList.remove('active');
+            
+            // Tampilkan hanya form yang dipanggil
+            document.getElementById(formId).classList.add('active');
+        }
+    </script>
+</head>
+<body>
+
+    <!-- Ornamen Palet Warna Tema Biru -->
+    <div class="palette-container">
+        <div class="palette-dot" style="background:#e0f2fe; z-index: 1;"></div>
+        <div class="palette-dot" style="background:#bae6fd; z-index: 2;"></div>
+        <div class="palette-dot" style="background:#7dd3fc; z-index: 3;"></div>
+        <div class="palette-dot" style="background:#38bdf8; z-index: 4;"></div>
+        <div class="palette-dot" style="background:#0284c7; z-index: 5;"></div>
+    </div>
+
+    <div class="login-wrapper">
+        
+        <!-- ========================================== -->
+        <!-- FORM 1: LOGIN (Tampil Pertama Kali)        -->
+        <!-- ========================================== -->
+        <div id="card-login" class="login-card active">
+            <h2>Login</h2>{% if error %}<p role="alert" style="color:#9f1239">{{ error }}</p>{% endif %}
+            <p class="subtitle">Akses akun Anda untuk memulai tes dan mengelola riwayat Anda.</p>
+            
+            <form action="/" method="POST"><input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+                <input type="hidden" name="tipe_user" value="lama">
+                <div class="input-group">
+                    <label>Email</label>
+                    <input type="email" name="email" required placeholder="you@example.com">
+                </div>
+                <div class="input-group">
+                    <label for="login-password">Kata sandi</label>
+                    <input id="login-password" type="password" name="password" required maxlength="128" autocomplete="current-password">
+                </div>
+                
+                <button type="submit" class="btn-primary">Login</button>
+            </form>
+            
+            <div class="login-footer">
+                Belum memiliki akun? <a onclick="toggleForms('card-register')">Daftar Sekarang</a>
+            </div>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- FORM 2: CREATE ACCOUNT (Disembunyikan)     -->
+        <!-- ========================================== -->
+        <div id="card-register" class="login-card">
+            <h2>Create Account</h2>
+            <p class="subtitle">Daftar untuk mengakses sistem pakar diagnosa secara eksklusif.</p>
+            
+            <form action="/" method="POST"><input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+                <input type="hidden" name="tipe_user" value="baru">
+                <div class="input-group">
+                    <label>Nama Lengkap</label>
+                    <input type="text" name="nama" required placeholder="Nama Anda">
+                </div>
+                <div class="input-group">
+                    <label>Email</label>
+                    <input type="email" name="email" required placeholder="you@example.com">
+                </div>
+                <div class="input-group">
+                    <label>Nomor Telepon</label>
+                    <input type="text" name="telepon" required placeholder="08xxxxxxxx">
+                </div>
+                
+                <div class="input-group">
+                    <label for="new-password">Kata sandi (minimal 10 karakter)</label>
+                    <input id="new-password" type="password" name="password" minlength="10" maxlength="128" required autocomplete="new-password">
+                </div>
+                <button type="submit" class="btn-primary">Sign Up</button>
+            </form>
+            
+            <div class="login-footer">
+                Sudah memiliki akun? <a onclick="toggleForms('card-login')">Login</a>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>

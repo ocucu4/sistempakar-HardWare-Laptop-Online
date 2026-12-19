@@ -1,0 +1,12 @@
+.env*
+!.env.example
+.venv/
+__pycache__/
+*.py[cod]
+.vercel/
+*.pem
+*.key
+*.log
+*.sql
+!database/init.sql
+.pytest_cache/

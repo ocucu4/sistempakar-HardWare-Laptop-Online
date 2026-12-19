@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Hasil Diagnosa</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f4f9; /* Warna latar belakang abu-abu kebiruan */
+            margin: 0;
+            padding: 40px 20px;
+            display: flex;
+            justify-content: center;
+        }
+        .hasil-container {
+            background: #ffffff;
+            width: 100%;
+            max-width: 700px;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        }
+        .header-title {
+            text-align: center;
+            color: #2563eb; /* Warna biru untuk judul utama */
+            font-size: 1.4em;
+            font-weight: 700;
+            margin: 0 0 10px 0;
+        }
+        .header-subtitle {
+            text-align: center;
+            color: #475569; /* Warna teks abu-abu */
+            font-size: 0.95em;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #e2e8f0; /* Garis pemisah */
+            margin-bottom: 25px;
+        }
+        .section-title {
+            font-size: 0.95em;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 15px;
+        }
+        .result-card {
+            background-color: #f1f5f9; /* Background biru sangat muda */
+            border-left: 4px solid #2563eb; /* Garis tepi kiri biru tebal */
+            padding: 20px;
+            margin-bottom: 15px;
+            border-radius: 4px;
+        }
+        .kerusakan-nama {
+            color: #1e3a8a;
+            font-size: 1.05em;
+            font-weight: 700;
+            margin: 0 0 10px 0;
+        }
+        .persentase-nilai {
+            color: #dc2626; /* Merah untuk nilai persentase */
+            font-size: 1.6em;
+            font-weight: 700;
+            margin: 0 0 8px 0;
+        }
+        .cf-nilai {
+            color: #64748b;
+            font-size: 0.85em;
+            margin: 0;
+        }
+        .btn-kembali {
+            display: block;
+            width: 100%;
+            background-color: #475569; /* Abu-abu gelap (Slate) */
+            color: #ffffff;
+            text-align: center;
+            padding: 15px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95em;
+            margin-top: 25px;
+            transition: background-color 0.3s;
+            border: none;
+            box-sizing: border-box;
+        }
+        .btn-kembali:hover {
+            background-color: #334155;
+        }
+        .empty-result {
+            text-align: center;
+            color: #64748b;
+            padding: 30px;
+            background: #f8fafc;
+            border-radius: 8px;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <div class="hasil-container">
+        <!-- Header Halaman -->
+        <h2 class="header-title">Hasil Diagnosa Sistem Pakar</h2>
+
+        {% if hasil %}
+            <div class="section-title">Tingkat Keyakinan Kemungkinan Kerusakan:</div>
+            
+            <!-- Looping data hasil dari Flask -->
+            {% for item in hasil %}
+            <div class="result-card">
+                <h3 class="kerusakan-nama">{{ item.kerusakan }}</h3>
+                <p class="persentase-nilai">{{ item.persentase }}%</p>
+                <p class="cf-nilai">(Nilai CF Akhir: {{ item.nilai_cf }})</p>
+            </div>
+            {% endfor %}
+            
+        {% else %}
+            <!-- Kondisi jika tidak ada gejala yang dipilih -->
+            <div class="empty-result">
+                Tidak ada kerusakan yang terdeteksi berdasarkan gejala yang dipilih.
+            </div>
+        {% endif %}
+
+        <!-- Tombol Kembali -->
+        <a href="/dashboard" class="btn-kembali">Kembali ke Halaman Konsultasi</a>
+    </div>
+</body>
+</html>
