@@ -56,7 +56,9 @@ Gunakan database dan kunci sesi terpisah untuk Preview. Deploy ulang setelah men
 ## 4. Verifikasi setelah deploy
 
 - Pastikan halaman login dan /static/style.css terbuka melalui HTTPS.
-- Daftar dengan data fiktif. Jalankan tes G1 dan G2 pada keyakinan 1,0. Dengan seed ini hasil Power Supply rusak mencapai 94%.
+- Buka [Sistem Pakar](https://sistempakar-hard-ware-laptop-online.vercel.app/) dan pilih **Daftar Sekarang**. Gunakan akun uji masing-masing dengan data fiktif dan kata sandi unik minimal 10 karakter. Jangan cantumkan kredensial aktif di repositori.
+- Pilih hanya G1 dan G2 dengan tingkat **Sangat Yakin (1,0)**, lalu jalankan diagnosis satu kali. Dengan data awal, Power Supply rusak dan Motherboard bermasalah sama-sama mendapat 94%.
+- Riwayat menyimpan satu hasil teratas per pemeriksaan. Jika nilainya seri, hanya hasil pertama yang disimpan. Pada pengujian online, entri yang muncul adalah Power Supply rusak.
 - Pastikan hasil masuk riwayat setelah keluar dan masuk lagi. Coba akun kedua untuk memeriksa isolasi riwayat.
 - Jika muncul 503, periksa kode di runtime logs. 1045 terkait kredensial, 1049 terkait schema, 1146 terkait tabel, 1054 terkait kolom, 2003 terkait jaringan. Periksa CA dan hostname bila TLS gagal. Jangan menonaktifkan verifikasi TLS.
 - Login lama hanya memeriksa email. Salinan ini memakai hash kata sandi Werkzeug, cookie sesi HttpOnly, Secure di Vercel dan token CSRF. Tidak ada verifikasi kepemilikan email, reset sandi atau pembatasan laju khusus. Gunakan data fiktif selama uji kelas dan tambahkan kontrol tersebut sebelum penggunaan publik luas.
